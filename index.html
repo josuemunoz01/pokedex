@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mini Pokédex</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="app.js" defer></script>
+</head>
+<body class="pokedex">
+  <header class="pokedex__header container">
+    <h1 class="pokedex__title">Mini Pokédex</h1>
+
+    <form id="search-form" class="pokedex__search">
+      <input id="search-input" class="pokedex__search-input" type="text" placeholder="Nombre o ID" />
+      <button class="pokedex__btn pokedex__btn--search" type="submit">Buscar</button>
+      <button id="load-initial" class="pokedex__btn pokedex__btn--load" type="button">Cargar 20</button>
+    </form>
+  </header>
+
+  <main class="pokedex__main container">
+    <section aria-label="Listado" id="list" class="pokemon-list"></section>
+
+    <aside class="favorites" aria-label="Mis Favoritos">
+      <h2 class="favorites__title">Mis Favoritos</h2>
+      <div id="fav-list" class="favorites__list"></div>
+    </aside>
+  </main>
+
+  <!-- plantilla de tarjeta (clonada desde JS) -->
+  <template id="card-tpl">
+    <article class="pokemon-card">
+      <img class="pokemon-card__image" src="" alt="" loading="lazy">
+      <h3 class="pokemon-card__name"></h3>
+      <p class="pokemon-card__types"></p>
+      <button type="button" class="pokemon-card__fav-btn" aria-pressed="false" title="Marcar como favorito">☆</button>
+    </article>
+  </template>
+
+  <!-- Modal de detalle -->
+  <dialog id="detail" class="detail">
+    <article class="detail__card">
+      <button class="detail__close" aria-label="Cerrar">✕</button>
+      <img class="detail__img" alt="">
+      <h2 class="detail__title"></h2>
+      <p class="detail__meta"></p>
+      <ul class="detail__stats" aria-label="Estadísticas base"></ul>
+    </article>
+  </dialog>
+
+  <footer class="pokedex__footer container">
+    <small>Datos de <a href="https://pokeapi.co/">PokéAPI</a></small>
+  </footer>
+</body>
+</html>
